@@ -48,3 +48,10 @@ def test_missing_edit_date_is_ok_but_noted():
     status = evaluate(make_check(last_edit=None), NOW)
     assert status.status == "OK"
     assert "no edit date" in status.detail
+
+def test_service_without_layers_is_an_error(make_item):
+    from arcgis_toolkit.health import check_services
+    checks = check_services([make_item(title="Broken", layers=None)])
+    assert len(checks) == 1
+    assert not checks[0].ok
+    assert "no layers" in checks[0].error

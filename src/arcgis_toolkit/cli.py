@@ -146,7 +146,12 @@ def validate(
         console.print(f"[red]{exc}[/red]")
         raise typer.Exit(code=2)
 
-    issues = vd.compare(expected["layers"], vd.describe_layers(item))
+    try:
+        actual = vd.describe_layers(item)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1)
+    issues = vd.compare(expected["layers"], actual)
     if not issues:
         console.print(f"[green]No schema drift in {expected['service']}[/green]")
         return

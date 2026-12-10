@@ -48,6 +48,12 @@ def check_services(items) -> list[LayerCheck]:
         except Exception as exc:
             checks.append(LayerCheck(item.title, "(service)", False, None, None, None, str(exc)[:200]))
             continue
+        # arcgis can return None instead of raising when it cannot build the layers
+        if not layers:
+            checks.append(LayerCheck(item.title, "(service)", False, None, None, None,
+                                     "service returned no layers (unreachable, empty, "
+                                     "or a client library problem)"))
+            continue
         checks.extend(check_layer(item.title, layer) for layer in layers)
     return checks
 

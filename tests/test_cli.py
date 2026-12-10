@@ -63,3 +63,12 @@ def test_unknown_service_exits_with_code_2(fake_gis, monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "connect", lambda portal: fake_gis)
     result = runner.invoke(cli.app, ["schema-snapshot", "Nope", str(tmp_path / "x.json")])
     assert result.exit_code == 2
+
+def test_validate_reports_missing_layers_cleanly(make_item, monkeypatch, tmp_path):
+    path = tmp_path / "schema.json"
+    path.write_text('{"service": "Broken", "layers": {}}')
+    gis = gis_with([make_item(title="Broken", layers=None)])
+    monkeypatch.setattr(cli, "connect", lambda portal: gis)
+    result = runner.invoke(cli.app, ["validate", str(path)])
+    assert result.exit_code == 1
+    assert "no layers" in result.output

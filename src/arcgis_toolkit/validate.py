@@ -13,6 +13,8 @@ class Issue:
 
 def describe_layers(item) -> dict[str, dict]:
     """Plain-dict description of each layer: geometry type, field types and time field."""
+    if not item.layers:
+        raise ValueError(f"{item.title}: service returned no layers")
     layers = {}
     for layer in item.layers:
         p = layer.properties

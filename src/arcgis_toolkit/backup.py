@@ -25,6 +25,8 @@ def backup_service(item, out_dir: Path, now: datetime) -> Path:
     folder = out_dir / f"{item.title}_{now.strftime(STAMP_FORMAT)}"
     folder.mkdir(parents=True)
 
+    if not item.layers:
+        raise RuntimeError(f"{item.title}: service returned no layers; nothing to back up")
     entries = []
     for layer in item.layers:
         name = layer.properties["name"]
