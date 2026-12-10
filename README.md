@@ -95,7 +95,7 @@ Tests use lightweight fakes (`SimpleNamespace`) that expose the same attributes 
 
 ## Automation
 
-- **`ci.yml`:** tests on Python 3.10, 3.11 and 3.12 on every push, plus a smoke test of the installed command
+- **`ci.yml`:** tests on Python 3.11, 3.12 and 3.13 on every push, plus a smoke test of the installed command
 - **`monitor.yml`:** daily at 11:17 UTC, runs `health --max-age-hours 26` and `validate` against the nyc-demand-arcgis service; a failure emails the repository owner
 
 ## Roadmap

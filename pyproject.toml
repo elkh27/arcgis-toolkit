@@ -7,7 +7,7 @@ name = "arcgis-toolkit"
 version = "0.1.0"
 description = "Command-line admin toolkit for ArcGIS Online and ArcGIS Location Platform"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"   # arcgis 2.4.x requires 3.11+
 dependencies = [
     "arcgis==2.4.4",   # pinned: a new release must not silently break the monitor
     "six",             # required by arcgis but not declared by it
